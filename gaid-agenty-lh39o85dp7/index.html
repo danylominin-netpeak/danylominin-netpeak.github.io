@@ -62,9 +62,19 @@ ul.plain,ol.plain{margin:0;padding-left:22px;display:flex;flex-direction:column;
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
 .steps li::before{content:counter(s);background:var(--navy);color:var(--white);font-weight:800;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:18px}
-.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.check li{padding-left:30px;position:relative;max-width:76ch}
-.check li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border:2px solid var(--navy)}
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.check label{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;cursor:pointer;max-width:76ch;padding:6px 8px;border-radius:6px}
+.check label:hover{background:#f6f9fd}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--navy);cursor:pointer}
+.check input:checked + span{color:var(--muted)}
+.score{border:2px solid var(--navy);padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-width:76ch}
+.score-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score-top b{font-size:44px;line-height:1;color:var(--orange);font-weight:700}
+.score-top span{color:var(--muted);font-size:15px}
+.score-top button{margin-left:auto;font:inherit;font-size:14px;background:var(--white);color:var(--navy);border:1px solid var(--navy);padding:6px 12px;cursor:pointer}
+.score-track{height:14px;background:var(--tint2)}
+.score-fill{height:100%;width:0;background:var(--blue);transition:width .2s}
+#chk-text{font-weight:700}
 footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 @media print{main{padding:0}.gist{break-inside:avoid}h2{break-after:avoid}}
 
@@ -461,24 +471,54 @@ nav.toc .plain-h{border-top:none;padding-top:0;font-size:19px}
 
 <section id="checklist">
   <h2>16. Чекліст</h2>
-  <p class="takeaway">Пройди за списком раз на місяць.</p>
-  <ul class="check">
-    <li>Для кожної функції, що повторюється, є агент або сабагент.</li>
-    <li>В агента є короткий файл правил, база знань, навички, сабагенти під вузькі задачі й журнал.</li>
-    <li>Спільні правила записані один раз у спільному файлі.</li>
-    <li>Кроки, що повторюються, винесені в навички.</li>
-    <li>Кожна відповідь закінчується рядком «Від тебе: …», і прохання до тебе висить там, доки не закрите.</li>
-    <li>Кожна твоя правка стає правилом у базі знань або кроці навички, і до неї є приклад помилки для перевірки.</li>
-    <li>Результати й рішення лежать файлами, з журналом і збереженою версією.</li>
-    <li>Правила й документи копіюються в приватний GitHub з перевіркою на паролі й ключі.</li>
-    <li>Результат для людей перевіряє рецензент, який не бачив листування.</li>
-    <li>Регулярні задачі запускаються за розкладом і пишуть тобі лише про проблеми.</li>
-    <li>Коли агентів більше трьох, ти пишеш в одне вікно.</li>
-    <li>Довгі чати чистяться після запису підсумку у файли.</li>
-    <li>Збір даних і механічні перевірки робить простіша модель або скрипт.</li>
-    <li>Усе, що бачать інші люди, іде лише з твого дозволу: на конкретний текст або заздалегідь на вузький тип дій з чіткими межами.</li>
-    <li>Агент без роботи закритий, його знання передані тому, хто працює.</li>
+  <p class="takeaway">Пройди за списком раз на місяць: познач, що в тебе вже є, і внизу побачиш результат.</p>
+  <ul class="check" id="chk">
+    <li><label><input type="checkbox"><span>Для кожної функції, що повторюється, є агент або сабагент.</span></label></li>
+    <li><label><input type="checkbox"><span>В агента є короткий файл правил, база знань, навички, сабагенти для вузьких задач й журнал.</span></label></li>
+    <li><label><input type="checkbox"><span>Спільні правила записані один раз у спільному файлі.</span></label></li>
+    <li><label><input type="checkbox"><span>Кроки, що повторюються, винесені в навички.</span></label></li>
+    <li><label><input type="checkbox"><span>Кожна відповідь закінчується рядком «Від тебе: …», і прохання до тебе висить там, доки не закрите.</span></label></li>
+    <li><label><input type="checkbox"><span>Кожна твоя правка стає правилом у базі знань або кроці навички, і до неї є приклад помилки для перевірки.</span></label></li>
+    <li><label><input type="checkbox"><span>Результати й рішення лежать файлами, з журналом і збереженою версією.</span></label></li>
+    <li><label><input type="checkbox"><span>Правила й документи копіюються в приватний GitHub з перевіркою на паролі й ключі.</span></label></li>
+    <li><label><input type="checkbox"><span>Результат для людей перевіряє рецензент, який не бачив листування.</span></label></li>
+    <li><label><input type="checkbox"><span>Регулярні задачі запускаються за розкладом і пишуть тобі лише про проблеми.</span></label></li>
+    <li><label><input type="checkbox"><span>Коли агентів більше трьох, ти пишеш в одне вікно.</span></label></li>
+    <li><label><input type="checkbox"><span>Довгі чати чистяться після запису підсумку у файли.</span></label></li>
+    <li><label><input type="checkbox"><span>Збір даних і механічні перевірки робить простіша модель або скрипт.</span></label></li>
+    <li><label><input type="checkbox"><span>Усе, що бачать інші люди, іде лише з твого дозволу: на конкретний текст або заздалегідь на вузький тип дій з чіткими межами.</span></label></li>
+    <li><label><input type="checkbox"><span>Агент без роботи закритий, його знання передані тому, хто працює.</span></label></li>
   </ul>
+  <div class="score" aria-live="polite">
+    <div class="score-top"><b id="chk-pct">0%</b><span id="chk-count">0 з 15</span><button type="button" id="chk-reset">Очистити</button></div>
+    <div class="score-track"><div class="score-fill" id="chk-fill"></div></div>
+    <p id="chk-text"></p>
+  </div>
+  <script>
+  (function(){
+    var key='gaid-agenty-checklist-v1';
+    var boxes=[].slice.call(document.querySelectorAll('#chk input[type=checkbox]'));
+    var saved=[]; try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+    boxes.forEach(function(b,i){b.checked=!!saved[i]});
+    function verdict(p){
+      if(p===100) return 'Усе на місці. Система тримається сама, повертайся до списку раз на місяць.';
+      if(p>=70) return 'Система працює. Пункти без позначки добери по одному, і вона триматиметься без твоєї уваги.';
+      if(p>=31) return 'Основа є. Пункти без позначки і є твої наступні кроки: бери по одному на тиждень, починаючи згори.';
+      return 'Ти на старті. Почни з розділу 15: один агент, два правила, перша задача.';
+    }
+    function update(){
+      var n=boxes.filter(function(b){return b.checked}).length, p=Math.round(n/boxes.length*100);
+      document.getElementById('chk-pct').textContent=p+'%';
+      document.getElementById('chk-count').textContent=n+' з '+boxes.length;
+      document.getElementById('chk-fill').style.width=p+'%';
+      document.getElementById('chk-text').textContent=verdict(p);
+      try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
+    }
+    boxes.forEach(function(b){b.addEventListener('change',update)});
+    document.getElementById('chk-reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});update()});
+    update();
+  })();
+  </script>
 </section>
 
 
